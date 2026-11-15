@@ -9,15 +9,26 @@ const getSingleProduct = (proId: number) =>
   .catch(error => error)
 
 export default async function ProductDetailPage({
-  params
+  params,
+  searchParams
 }:{
    params: Promise<{id: number}>
+   searchParams: Promise<{category: string}>
 }) {
   const {id} = await params;
 
   const singleProduct = getSingleProduct(id);
 
+  const {category} = await searchParams;
+
+
   return (
-    <ProductDetailDisplayComponent product={singleProduct}/>
+    <section>
+      <h1>Category:{category.}</h1>
+      <ProductDetailDisplayComponent product={singleProduct}/>
+
+    </section>
+    
+
   )
 }
