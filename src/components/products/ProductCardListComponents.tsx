@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { ProductCardComponent } from "./ProductCardComponent";
+import Link from "next/link";
 
 export default function ProductCardListComponents() {
   // create state 
@@ -27,16 +28,58 @@ export default function ProductCardListComponents() {
   return (
     <section className="container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 p-8 gap-8 mx-auto">
       {
-        products?.map(({ id, images, title, description, price }) => (
+        products?.map(({ id, images, title, description, price, category }) => (
+          <Link key={id ?? title} href={`/products/${id}?category=${category}`}>
+
           <ProductCardComponent
-            key={id ?? title}
-            id={id}
             images={images}
             title={title}
             description={description}
             price={price} />
+            </Link>
         ))
       }
     </section>
   )
 }
+
+
+
+
+// "use client"
+
+// import { useEffect, useState } from "react";
+// import { ProductCardComponent } from "./ProductCardComponent";
+// import Link from "next/link"; // ១. កែមក import ពី next/link វិញ
+
+// export default function ProductCardListComponents() {
+//   const [products, setProducts] = useState([]);
+
+//   useEffect(() => {
+//     async function fetchData() {
+//       const respones = await fetch(`/api/products`);
+//       const data = await respones.json();
+//       setProducts(data.products);
+//     }
+//     fetchData();
+//   }, [])
+
+//   return (
+//     <section className="container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 p-8 gap-8 mx-auto">
+//       {
+//         products?.map(({ id, images, title, description, price, category }) => (
+//           // ២. ដាក់ key នៅលើ Link ដែលជាធាតុខាងក្រៅគេ
+//           <Link key={id ?? title} href={`/products/${id}?category=${category}`}>
+//             <ProductCardComponent
+//               key={title}
+//               images={images}
+//               title={title}
+//               description={description}
+//               price={price} 
+//             />
+//           </Link>
+//         ))
+//       }
+//     </section>
+//   )
+// }

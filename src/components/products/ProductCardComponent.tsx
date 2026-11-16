@@ -9,7 +9,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import Image from "next/image";
-import Link from "next/link";
 
 export interface ProductResponse {
  id?: number;
@@ -25,8 +24,8 @@ const ProductCardComponent = ({ id, images, title, description, price }: Product
   const imageSrc = images && images.length > 0 && images[0] ? images[0] : PLACEHOLDER;
 
   return (
-    <Link
-      href={id ? `/products/${id}` : "#"}
+    <div
+      // href={id ? `/products/${id}` : "#"}
       className={cn(
         "block max-w-md transition-opacity hover:opacity-80"
       )}
@@ -62,7 +61,7 @@ const ProductCardComponent = ({ id, images, title, description, price }: Product
           </div>
         </CardContent>
       </Card>
-    </Link>
+    </div>
   );
 };
 
