@@ -30,14 +30,6 @@ export default function RootLayout({ children, modal }:
        <Suspense fallback={<h1 className="text-9xl text-center">Loading...</h1>}>
        <NavbarComponent/>
 
-       {/* <Image 
-       src={"https://i.pinimg.com/736x/cd/2c/10/cd2c10567114d0000d850d32cdff2737.jpg"}
-       alt="rabit"
-       width={500}
-       height={500}
-       loading="eager"
-       /> */}
-
         {children} 
         {modal}
         {/* <footer className="bg-blue-500">Footer</footer> */}

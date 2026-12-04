@@ -19,7 +19,7 @@ const searchparams = useSearchParams();
         {/*forward */}
         <button className='border p-4 rounded' onClick={() => router.forward()}>NextPage</button>
         {/* backward */}
-        <button className='border p-4 rounded' onClick={() => router.back()}>Back fromprevious page</button>
+        <button className='border p-4 rounded' onClick={() => router.back()}>Back from previous page</button>
 
         {/* search param */}
         Search Params = {searchparams.get('category')}
