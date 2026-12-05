@@ -1,10 +1,12 @@
 
-import { NextRequest } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import React from 'react'
 
 export async function Post(request:NextRequest) {
 
-    const registerData = await request;
+   try{
+
+     const registerData = await request.json();
 
     const response = await fetch(`${process.env.ISHOP_BASE_URL}/users/user-signup?emailVerified=true`,
          {
@@ -12,9 +14,15 @@ export async function Post(request:NextRequest) {
         headers: {
             'Content-Type' : 'application/json'
         } , 
-        body: JSON.stringify(registerData),
+        body: registerData,
 
     },
 );
+const responseData = await response.json();
+return NextResponse.json(responseData);
+
+   } catch(error) {
+    console.log(error)
+   }
 
 }

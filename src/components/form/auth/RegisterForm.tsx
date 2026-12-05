@@ -43,7 +43,7 @@ export default function RegisterForm(){
     const onHandleRegisterForm = async (e:RegisterRequestType) => {
         console.log(`Form Register : `, e)
         try{
-            const response = await fetch('/a[i/auth/register', {
+            const response = await fetch('/api/auth/register', {
                 method: 'POST',
                 headers: {
                     'Content-Type' : 'aplication/json'
