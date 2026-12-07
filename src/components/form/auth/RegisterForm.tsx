@@ -1,4 +1,6 @@
 "use client"
+import { navigate } from "@/app/action";
+import { redirect } from "next/navigation";
 import { useForm } from "react-hook-form"
 
 
@@ -50,10 +52,17 @@ export default function RegisterForm(){
                 },
                 body: JSON.stringify(e)
             })
+
             if(response.ok){
                 const responseData = await response.json()
                 console.log(`===> UserRegisterData: `, responseData);
+                // redirect(`/login`)
                 return responseData;
+
+
+            }
+            if(response){
+              redirect('/login')
             }
         } catch (error){
             console.log(error)
@@ -68,7 +77,7 @@ export default function RegisterForm(){
     <p className="text-sm text-zinc-500">Enter your details below to register your account</p>
   </div>
 
-  <form action="" className="space-y-4" onSubmit={handleSubmit(onHandleRegisterForm)} >
+  <form action={navigate} className="space-y-4" onSubmit={handleSubmit(onHandleRegisterForm)} >
     {/* Username */}
     <div className="space-y-2">
       <label
